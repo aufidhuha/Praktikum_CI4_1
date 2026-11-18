@@ -9,7 +9,8 @@ $routes->get('sapa', 'Sapa::index');
 $routes->get('profil', 'Halo::profil');
 $routes->get('/coba', 'Home::coba');
 $routes->get('/beranda', 'Home::index');
-$routes->get('/mahasiswa', 'Home::mahasiswa');
-$routes->get('/dosen', 'Home::dosen');
-$routes->get('/mata-kuliah', 'Home::matakuliah');
+$routes->get('/dosen', 'Dosen::index');
+$routes->get('/mata-kuliah', 'MataKuliah::index');
 $routes->get('/tentang', 'Home::tentang');
+$routes->get('mahasiswa', 'Mahasiswa::index');
+
