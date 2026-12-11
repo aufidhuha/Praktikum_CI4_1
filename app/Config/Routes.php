@@ -37,3 +37,35 @@ $routes->post('matakuliah/store', 'MataKuliah::store');
 $routes->get('matakuliah/edit/(:num)', 'MataKuliah::edit/$1');
 $routes->post('matakuliah/update/(:num)', 'MataKuliah::update/$1');
 $routes->post('matakuliah/delete/(:num)', 'MataKuliah::delete/$1');
+
+$routes->get('/login', 'Auth::login');
+$routes->post('/proses-login', 'Auth::prosesLogin');
+$routes->get('/logout', 'Auth::logout');
+
+$routes->group('mahasiswa', ['filter' => 'auth'], function($routes) {
+    $routes->get('/', 'Mahasiswa::index');
+    $routes->get('create', 'Mahasiswa::create');
+    $routes->post('store', 'Mahasiswa::store');
+    $routes->get('edit/(:num)', 'Mahasiswa::edit/$1');
+    $routes->post('update/(:num)', 'Mahasiswa::update/$1');
+    $routes->post('delete/(:num)', 'Mahasiswa::delete/$1');
+});
+// ===== CRUD Dosen (wajib login) =====
+$routes->group('dosen', ['filter' => 'auth'], function ($routes) {
+    $routes->get('/', 'Dosen::index');
+    $routes->get('create', 'Dosen::create');
+    $routes->post('store', 'Dosen::store');
+    $routes->get('edit/(:segment)', 'Dosen::edit/$1');
+    $routes->post('update/(:segment)', 'Dosen::update/$1');
+    $routes->post('delete/(:segment)', 'Dosen::delete/$1');
+});
+
+// ===== CRUD Mata Kuliah (wajib login) =====
+$routes->group('matakuliah', ['filter' => 'auth'], function ($routes) {
+    $routes->get('/', 'MataKuliah::index');
+    $routes->get('create', 'MataKuliah::create');
+    $routes->post('store', 'MataKuliah::store');
+    $routes->get('edit/(:segment)', 'MataKuliah::edit/$1');
+    $routes->post('update/(:segment)', 'MataKuliah::update/$1');
+    $routes->post('delete/(:segment)', 'MataKuliah::delete/$1');
+});

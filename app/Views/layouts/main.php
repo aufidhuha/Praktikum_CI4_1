@@ -74,7 +74,7 @@
         <a href="<?= site_url('/') ?>">Beranda</a>
         <a href="<?= site_url('mahasiswa') ?>">Mahasiswa</a>
         <a href="<?= site_url('dosen') ?>">Dosen</a>
-        <a href="<?= site_url('mata-kuliah') ?>">Mata Kuliah</a>
+        <a href="<?= site_url('matakuliah') ?>">Mata Kuliah</a>
         <a href="<?= site_url('tentang') ?>">Tentang</a>
     </nav>
 

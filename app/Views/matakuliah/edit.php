@@ -44,10 +44,7 @@
             required
         >
     </p>
-            required
-        >
-    </p>
-
+           
     <button type="submit">Simpan Perubahan</button>
 
     <a href="<?= site_url('matakuliah') ?>">Batal</a>

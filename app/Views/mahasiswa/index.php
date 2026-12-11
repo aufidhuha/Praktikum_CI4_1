@@ -2,6 +2,23 @@
 
 <?= $this->section('content') ?>
 
+<div>
+    <h3>
+        Selamat Datang,
+        <?= esc(session()->get('nama')) ?>
+    </h3>
+
+    <p>
+        Username:
+        <?= esc(session()->get('username')) ?>
+    </p>
+
+    <a href="<?= site_url('logout') ?>">
+        Logout
+    </a>
+</div>
+
+
 <h2>Data Mahasiswa</h2>
 
 <?php if (session()->getFlashdata('success')): ?>
@@ -56,12 +73,8 @@
                             Edit
                         </a>
 
-                        <form
-                            action="<?= site_url('mahasiswa/delete/' . $mhs['id']) ?>"
-                            method="post"
-                            style="display:inline"
-                            onsubmit="return confirm('Yakin ingin menghapus data ini?')"
-                        >
+                        <form action="<?= site_url('mahasiswa/delete/' . $mhs['id']) ?>" method="post" style="display:inline"
+                            onsubmit="return confirm('Yakin ingin menghapus data ini?')">
                             <?= csrf_field() ?>
 
                             <button type="submit">

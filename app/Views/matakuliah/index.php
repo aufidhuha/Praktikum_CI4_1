@@ -2,6 +2,22 @@
 
 <?= $this->section('content') ?>
 
+<div>
+    <h3>
+        Selamat Datang,
+        <?= esc(session()->get('nama')) ?>
+    </h3>
+
+    <p>
+        Username:
+        <?= esc(session()->get('username')) ?>
+    </p>
+
+    <a href="<?= site_url('logout') ?>">
+        Logout
+    </a>
+</div>
+
 <h2>Data Mata Kuliah</h2>
 
 <?php if (session()->getFlashdata('success')): ?>
